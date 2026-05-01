@@ -1,0 +1,957 @@
+/* ============================================
+   style.css — Feuille de style principale
+   Inspiré du design Adermio : vert foncé,
+   fond beige clair, typographie élégante
+   ============================================ */
+
+/* --- 1. VARIABLES DE COULEUR ET POLICE --- */
+:root {
+    --vert-fonce:   #0f3d36;   /* Couleur principale : vert foncé */
+    --vert-moyen:   #1a5c52;   /* Vert intermédiaire */
+    --vert-clair:   #2e8b7a;   /* Vert clair / turquoise */
+    --vert-pale:    #d4ede9;   /* Vert très pâle pour fonds */
+    --beige:        #f5f3f0;   /* Fond beige très clair */
+    --blanc:        #ffffff;
+    --texte:        #1a1a1a;   /* Texte principal */
+    --texte-gris:   #6b7280;   /* Texte secondaire */
+    --bordure:      #e2e8f0;
+    --erreur:       #e53e3e;   /* Rouge pour les erreurs */
+    --succes:       #2e8b7a;
+}
+
+/* --- 2. RESET DE BASE --- */
+/* Supprime les marges/paddings par défaut du navigateur */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Inclut padding dans la largeur */
+}
+
+body {
+    font-family: Georgia, 'Times New Roman', serif; /* Police élégante comme Adermio */
+    background-color: var(--beige);
+    color: var(--texte);
+    line-height: 1.6;
+}
+
+/* Liens sans soulignement par défaut */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Images fluides (s'adaptent à leur conteneur) */
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* --- 3. BARRE DE NAVIGATION --- */
+/* La navbar reste en haut de toutes les pages */
+nav {
+    background-color: var(--blanc);
+    border-bottom: 1px solid var(--bordure);
+    padding: 0 40px;
+    height: 70px;
+    display: flex;                  /* Aligne les éléments en ligne */
+    align-items: center;            /* Centre verticalement */
+    justify-content: space-between; /* Logo à gauche, liens à droite */
+    position: sticky;               /* Reste visible au scroll */
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.05);
+}
+
+/* Logo "Adermio" dans la navbar */
+.nav-logo {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: var(--vert-fonce);
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-logo span {
+    width: 34px;
+    height: 34px;
+    background-color: var(--vert-fonce);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1rem;
+}
+
+/* Groupe des liens de navigation */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none; /* Supprime les puces de liste */
+}
+
+/* Chaque lien de navigation */
+.nav-links a {
+    font-family: 'Arial', sans-serif;
+    font-size: 0.9rem;
+    color: var(--texte-gris);
+    transition: color 0.2s; /* Animation douce au survol */
+    letter-spacing: 0.5px;
+}
+
+.nav-links a:hover {
+    color: var(--vert-fonce);
+}
+
+/* Lien actif (page courante) */
+.nav-links a.active {
+    color: var(--vert-fonce);
+    font-weight: bold;
+}
+
+/* Bouton CTA dans la navbar */
+.btn-nav {
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-family: 'Arial', sans-serif;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+
+    background: transparent;
+    border: 1.5px solid black;
+    color: black;
+}
+
+.btn-nav:hover {
+    background-color: var(--vert-moyen) !important;
+    color: white !important;
+}
+
+/* --- 4. HERO SECTION (page d'accueil) --- */
+.hero {
+    text-align: center;
+    padding: 100px 20px 80px;
+    background: linear-gradient(180deg, var(--blanc) 0%, var(--beige) 100%);
+}
+
+/* Badge "TECHNOLOGIE D'ANALYSE CUTANÉE" */
+.hero-badge {
+    display: inline-block;
+    border: 1px solid var(--bordure);
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-family: 'Arial', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: var(--texte-gris);
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+/* Titre principal en gros */
+.hero h1 {
+    font-size: 3.5rem;
+    color: var(--vert-fonce);
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+/* Partie italique du titre */
+.hero h1 em {
+    font-style: italic;
+    color: var(--vert-clair);
+}
+
+/* Texte descriptif sous le titre */
+.hero-desc {
+    font-family: 'Arial', sans-serif;
+    font-size: 1rem;
+    color: var(--texte-gris);
+    max-width: 500px;
+    margin: 20px auto 40px;
+    line-height: 1.8;
+}
+
+/* Groupe de boutons dans le hero */
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* --- 5. BOUTONS --- */
+/* Bouton principal (vert foncé) */
+.btn-primary {
+    background-color: var(--vert-fonce);
+    color: var(--blanc);
+    padding: 14px 30px;
+    border: none;
+    border-radius: 30px;
+    font-family: 'Arial', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    display: inline-block;
+}
+
+.btn-primary:hover {
+    background-color: var(--vert-moyen);
+    transform: translateY(-1px); /* Légère élévation au survol */
+}
+
+/* Bouton secondaire (contour) */
+.btn-secondary {
+    background-color: transparent;
+    color: var(--vert-fonce);
+    padding: 13px 28px;
+    border: 1.5px solid var(--vert-fonce);
+    border-radius: 30px;
+    font-family: 'Arial', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-block;
+}
+
+.btn-secondary:hover {
+    background-color: var(--vert-fonce);
+    color: var(--blanc);
+}
+
+/* --- 6. SECTION AVANTAGES (page d'accueil) --- */
+.features {
+    padding: 70px 40px;
+    background-color: var(--blanc);
+}
+
+.features h2 {
+    text-align: center;
+    font-size: 2rem;
+    color: var(--vert-fonce);
+    margin-bottom: 50px;
+}
+
+/* Grille de 3 colonnes pour les avantages */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 colonnes égales */
+    gap: 30px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Chaque carte d'avantage */
+.feature-card {
+    text-align: center;
+    padding: 30px 20px;
+    border: 1px solid var(--bordure);
+    border-radius: 12px;
+    background-color: var(--beige);
+    transition: box-shadow 0.2s;
+}
+
+.feature-card:hover {
+    box-shadow: 0 4px 20px rgba(15, 61, 54, 0.1);
+}
+
+.feature-icon {
+    width: 50px;
+    height: 50px;
+    background-color: var(--vert-pale);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    font-size: 1.4rem;
+}
+
+.feature-card h3 {
+    font-size: 1.1rem;
+    color: var(--vert-fonce);
+    margin-bottom: 8px;
+}
+
+.feature-card p {
+    font-family: 'Arial', sans-serif;
+    font-size: 0.9rem;
+    color: var(--texte-gris);
+}
+
+/* --- 7. SECTION PRODUITS --- */
+.products-section {
+    padding: 60px 40px;
+}
+
+/* En-tête de la section produits avec filtre */
+.products-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.products-header h1 {
+    font-size: 2rem;
+    color: var(--vert-fonce);
+}
+
+/* Barre de filtre par type de peau */
+.filter-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Chaque bouton de filtre */
+.filter-btn {
+    padding: 8px 18px;
+    border: 1.5px solid var(--bordure);
+    border-radius: 20px;
+    background-color: var(--blanc);
+    color: var(--texte-gris);
+    font-family: 'Arial', sans-serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.filter-btn:hover,
+.filter-btn.actif {
+    background-color: var(--vert-fonce);
+    color: var(--blanc);
+    border-color: var(--vert-fonce);
+}
+
+/* Grille des produits */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+/* Carte produit */
+.product-card {
+    background-color: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.product-card:hover {
+    box-shadow: 0 6px 24px rgba(15, 61, 54, 0.12);
+    transform: translateY(-3px);
+}
+
+/* Zone image du produit */
+.product-img {
+    width: 100%;
+    height: 180px;
+    background-color: var(--vert-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem; /* Emoji temporaire si pas d'image */
+    color: var(--vert-clair);
+}
+
+/* Informations du produit */
+.product-info {
+    padding: 18px;
+}
+
+/* Badge type de peau */
+.badge-peau {
+    display: inline-block;
+    background-color: var(--vert-pale);
+    color: var(--vert-fonce);
+    font-family: 'Arial', sans-serif;
+    font-size: 0.72rem;
+    padding: 3px 10px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    text-transform: capitalize;
+}
+
+.product-info h3 {
+    font-size: 1rem;
+    color: var(--vert-fonce);
+    margin-bottom: 5px;
+}
+
+.product-info p {
+    font-family: 'Arial', sans-serif;
+    font-size: 0.82rem;
+    color: var(--texte-gris);
+    margin-bottom: 14px;
+    line-height: 1.5;
+}
+
+/* Prix du produit */
+.product-prix {
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: var(--vert-fonce);
+}
+
+/* --- 8. FORMULAIRE D'AUTHENTIFICATION --- */
+.auth-page {
+    min-height: calc(100vh - 70px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.auth-box {
+    background-color: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: 16px;
+    padding: 40px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+/* Onglets "Connexion / Inscription" */
+.auth-tabs {
+    display: flex;
+    margin-bottom: 30px;
+    border-bottom: 2px solid var(--bordure);
+}
+
+.auth-tab {
+    flex: 1;
+    text-align: center;
+    padding: 12px;
+    cursor: pointer;
+    font-family: 'Arial', sans-serif;
+    font-size: 0.9rem;
+    color: var(--texte-gris);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.2s;
+}
+
+.auth-tab.active {
+    color: var(--vert-fonce);
+    border-bottom-color: var(--vert-fonce);
+    font-weight: bold;
+}
+
+.auth-box h2 {
+    font-size: 1.5rem;
+    color: var(--vert-fonce);
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+/* Groupe champ label + input */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-family: 'Arial', sans-serif;
+    font-size: 0.85rem;
+    color: var(--vert-fonce);
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+/* Champs de saisie */
+.form-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1.5px solid var(--bordure);
+    border-radius: 8px;
+    font-family: 'Arial', sans-serif;
+    font-size: 0.9rem;
+    color: var(--texte);
+    background-color: var(--beige);
+    transition: border-color 0.2s;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: var(--vert-clair);
+    background-color: var(--blanc);
+}
+
+/* Champ en erreur */
+.form-group input.champ-erreur {
+    border-color: var(--erreur);
+}
+
+/* Message d'erreur sous un champ */
+.msg-erreur {
+    font-family: 'Arial', sans-serif;
+    font-size: 0.78rem;
+    color: var(--erreur);
+    margin-top: 4px;
+    display: none; /* Caché par défaut, affiché par JS */
+}
+
+.msg-erreur.visible {
+    display: block;
+}
+
+/* Message général (succès ou erreur) */
+.msg-general {
+    padding: 12px;
+    border-radius: 8px;
+    font-family: 'Arial', sans-serif;
+    font-size: 0.9rem;
+    margin-bottom: 18px;
+    text-align: center;
+    display: none;
+}
+
+.msg-general.succes {
+    background-color: #d4ede9;
+    color: var(--vert-fonce);
+    display: block;
+}
+
+.msg-general.erreur {
+    background-color: #fee2e2;
+    color: var(--erreur);
+    display: block;
+}
+
+/* Bouton de soumission formulaire */
+.btn-form {
+    width: 100%;
+    padding: 13px;
+    background-color: var(--vert-fonce);
+    color: var(--blanc);
+    border: none;
+    border-radius: 8px;
+    font-family: 'Arial', sans-serif;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-top: 5px;
+}
+
+.btn-form:hover {
+    background-color: var(--vert-moyen);
+}
+
+/* --- 9. PAGE DIAGNOSTIC --- */
+.diagnostic-page {
+    padding: 60px 40px;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.diagnostic-page h1 {
+    font-size: 2rem;
+    color: var(--vert-fonce);
+    margin-bottom: 10px;
+}
+
+.diagnostic-page .sous-titre {
+    font-family: 'Arial', sans-serif;
+    color: var(--texte-gris);
+    margin-bottom: 40px;
+}
+
+/* Questions du diagnostic */
+.question-groupe {
+    background-color: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+.question-groupe p {
+    font-size: 1rem;
+    color: var(--vert-fonce);
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+/* Choix radio stylisés */
+.choix-radio {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.choix-radio label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Arial', sans-serif;
+    font-size: 0.9rem;
+    color: var(--texte);
+    cursor: pointer;
+    padding: 10px 15px;
+    border: 1.5px solid var(--bordure);
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+.choix-radio label:hover {
+    border-color: var(--vert-clair);
+    background-color: var(--vert-pale);
+}
+
+.choix-radio input[type="radio"] {
+    accent-color: var(--vert-fonce); /* Couleur du bouton radio */
+}
+
+/* Résultat du diagnostic */
+#resultat-diagnostic {
+    background-color: var(--vert-pale);
+    border: 1.5px solid var(--vert-clair);
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 30px;
+    display: none; /* Caché jusqu'à réception du résultat */
+}
+
+#resultat-diagnostic.visible {
+    display: block;
+}
+
+#resultat-diagnostic h3 {
+    color: var(--vert-fonce);
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+#resultat-diagnostic p {
+    font-family: 'Arial', sans-serif;
+    color: var(--texte);
+    margin-bottom: 15px;
+}
+
+/* --- 10. FOOTER --- */
+footer {
+    background-color: var(--vert-fonce);
+    color: rgba(255,255,255,0.75);
+    text-align: center;
+    padding: 30px 20px;
+    font-family: 'Arial', sans-serif;
+    font-size: 0.85rem;
+    margin-top: 60px;
+}
+
+footer a {
+    color: rgba(255,255,255,0.75);
+}
+
+footer a:hover {
+    color: white;
+}
+
+/* --- 11. UTILITAIRES --- */
+/* Conteneur centré avec largeur max */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Texte centré */
+.text-center {
+    text-align: center;
+}
+
+/* Masquer un élément */
+.cache {
+    display: none;
+}
+
+/* Spinner de chargement (AJAX) */
+.chargement {
+    text-align: center;
+    padding: 20px;
+    font-family: 'Arial', sans-serif;
+    color: var(--texte-gris);
+    font-size: 0.9rem;
+}
+
+/* --- 12. RESPONSIVE (tablettes et mobiles) --- */
+@media (max-width: 768px) {
+    /* Navbar devient colonne sur mobile */
+    nav {
+        padding: 0 20px;
+        flex-wrap: wrap;
+        height: auto;
+        padding: 15px 20px;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    /* Titre hero plus petit */
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+
+    /* Grille features en 1 colonne */
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Section produits */
+    .products-section {
+        padding: 40px 20px;
+    }
+
+    .products-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+/* ===========================
+   PANIER ADERMIO PREMIUM
+=========================== */
+
+.panier-section {
+    padding: 40px;
+}
+
+.panier-title {
+    text-align: center;
+    font-size: 2rem;
+    color: var(--vert-fonce);
+    margin-bottom: 30px;
+}
+
+/* PANIER VIDE */
+.panier-vide {
+    text-align: center;
+    padding: 60px;
+    font-family: Georgia, serif;
+}
+
+/* LAYOUT */
+.panier-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+}
+
+/* ARTICLES */
+.panier-articles {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ARTICLE CARD */
+.article-carte {
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: 14px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: 0.2s;
+}
+
+.article-carte:hover {
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+/* IMAGE */
+.article-img img {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* INFO */
+.article-info {
+    flex: 1;
+}
+
+.article-nom {
+    font-size: 1rem;
+    color: var(--vert-fonce);
+}
+
+/* QUANTITE */
+.article-quantite {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.btn-qte {
+    width: 25px;
+    height: 25px;
+    border: 1px solid var(--bordure);
+    background: var(--beige);
+    cursor: pointer;
+}
+
+.qte-valeur {
+    width: 50px;
+    text-align: center;
+}
+
+/* PRIX */
+.article-prix-zone {
+    text-align: right;
+}
+
+.article-prix-total {
+    font-weight: bold;
+    color: var(--vert-fonce);
+}
+
+/* SUPPRIMER */
+.btn-supprimer {
+    background: transparent;
+    border: 1px solid var(--bordure);
+    color: var(--erreur);
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-supprimer:hover {
+    background: #ffe5e5;
+}
+
+/* RESUME */
+.panier-resume-box {
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    padding: 20px;
+    border-radius: 14px;
+    position: sticky;
+    top: 90px;
+}
+
+.resume-titre {
+    font-size: 1.2rem;
+    color: var(--vert-fonce);
+}
+
+.resume-ligne {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+.resume-separateur {
+    height: 1px;
+    background: var(--bordure);
+    margin: 15px 0;
+}
+
+.resume-total {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.msg-livraison {
+    background: var(--vert-pale);
+    padding: 8px;
+    text-align: center;
+    margin: 15px 0;
+}
+
+/* BOUTON */
+.btn-commander {
+    width: 100%;
+    padding: 12px;
+    background: var(--vert-fonce);
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.btn-commander:hover {
+    background: var(--vert-moyen);
+}
+
+.lien-continuer {
+    display: block;
+    text-align: center;
+    margin-top: 10px;
+    color: var(--texte-gris);
+}
+.modal-cache {
+    display: none;
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    width: 350px;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+}
+
+.btn-close {
+    background: rgba(238, 24, 24, 0.673);
+    color: white;
+    padding: 8px;
+    border: none;
+    margin-top: 10px;
+    cursor: pointer;
+    border-radius: 8px;
+}
+.notif-success {
+    background: #28a745;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    text-align: center;
+    font-weight: bold;
+}
+.admin-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding: 20px;
+}
+
+.commande-card {
+    background: #fff;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.statut {
+    font-weight: bold;
+    color: #2c7;
+}
